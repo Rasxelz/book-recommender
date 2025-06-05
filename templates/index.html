@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Library Book Recommender</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-image: url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1950&q=80');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      color: #1f2937;
+    }
+    .overlay {
+      background-color: rgba(255, 255, 255, 0.9);
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    header h1 {
+      font-size: 2.5rem;
+      color: #1e3a8a;
+    }
+    .form-container {
+      max-width: 500px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      border: 1px solid #d1d5db;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+    }
+    button {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1d4ed8;
+    }
+    .book-list {
+      max-width: 700px;
+      margin: 3rem auto 0 auto;
+    }
+    .book-list h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      text-align: center;
+      color: #1e293b;
+    }
+    .book-card {
+      background: white;
+      padding: 1rem 1.5rem;
+      border-radius: 0.75rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .book-card h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: #0e7490;
+    }
+    .book-card p {
+      margin: 0.25rem 0 0 0;
+      color: #374151;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .flash-messages {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 1rem;
+        text-align: center;
+    }
+    .flash-messages li {
+        background-color: #dbeafe;
+        color: #1e40af;
+        padding: 0.75rem;
+        border-radius: 0.5rem;
+        margin-bottom: 0.75rem;
+        border: 1px solid #93c5fd;
+    }
+  </style>
+</head>
+<body>
+  {% include 'navbar.html' %} {# Tambahkan ini #}
+  <div class="overlay">
+    <header>
+      <h1> 📚  Library Book Recommender</h1>
+    </header>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flash-messages">
+          {% for message in messages %}
+            <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <div class="form-container">
+      <form action="/" method="post">
+        <input type="text" name="title" placeholder="Enter a book title" required value="{{ query }}" />
+        <button type="submit"> 🔍  Recommend</button>
+      </form>
+    </div>
+    {% if books %}
+    <div class="book-list">
+      <h2>Recommendations for: "{{ query }}"</h2>
+      {% for book in books %}
+      <div class="book-card">
+        <h3><a href="/book/{{ book.title }}">{{ book.title }}</a></h3>
+        <p><strong>Author:</strong> {{ book.author_name }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>

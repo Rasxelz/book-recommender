@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Favorites</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f3f4f6;
+      padding: 2rem;
+      color: #1f2937;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: white;
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    h1 {
+      color: #1e3a8a;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .book-card {
+      background: #f9fafb;
+      padding: 1rem 1.5rem;
+      border-radius: 0.75rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .book-info h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: #0e7490;
+    }
+    .book-info p {
+      margin: 0.25rem 0 0 0;
+      color: #374151;
+    }
+    .remove-btn {
+      background-color: #ef4444;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .remove-btn:hover {
+      background-color: #dc2626;
+    }
+    .flash-messages {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 1rem;
+        text-align: center;
+    }
+    .flash-messages li {
+        background-color: #dbeafe;
+        color: #1e40af;
+        padding: 0.75rem;
+        border-radius: 0.5rem;
+        margin-bottom: 0.75rem;
+        border: 1px solid #93c5fd;
+    }
+    .no-favorites {
+        text-align: center;
+        color: #6b7280;
+        padding: 2rem;
+    }
+  </style>
+</head>
+<body>
+  {% include 'navbar.html' %} {# Akan ditambahkan di Tahap 3 #}
+  <div class="container">
+    <h1>My Favorite Books</h1>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flash-messages">
+          {% for message in messages %}
+            <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    {% if favorite_books %}
+      {% for book in favorite_books %}
+        <div class="book-card">
+          <div class="book-info">
+            <h3><a href="/book/{{ book.title }}">{{ book.title }}</a></h3>
+            <p><strong>Author:</strong> {{ book.author_name }}</p>
+          </div>
+          <form action="{{ url_for('remove_from_favorites', isbn=book.isbn) }}" method="get">
+            <button type="submit" class="remove-btn">Remove</button>
+          </form>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="no-favorites">You don't have any favorite books yet.</p>
+    {% endif %}
+  </div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Large CSV data files (if not using Git LFS)
+Books.csv
+Ratings.csv
+
+# ML model and data processing files
+tfidf_matrix.joblib
+tfidf_vectorizer.joblib
+books_df.pkl
+bert_embeddings.npy
+*.joblib # Untuk jaga-jaga jika ada file joblib lain
+*.pkl    # Untuk jaga-jaga jika ada file pkl lain
+*.npy    # Untuk jaga-jaga jika ada file npy lain
+
+# Python cache and environment
+__pycache__/
+*.pyc
+venv/
+.env
+.pytest_cache/
